@@ -62,6 +62,14 @@ export default function FavoriteChannelsModal({ onClose, onChannelClick }: Favor
         }
     };
 
+    const handleMoveFolder = (channelId: string, newFolderId: string) => {
+        const updated = channels.map(c =>
+            c.channelId === channelId ? { ...c, folderId: newFolderId } : c
+        );
+        saveFavoriteChannels(updated);
+        setChannels(updated);
+    };
+
     const handleRemove = (channelId: string) => {
         const updated = channels.filter((c) => c.channelId !== channelId);
         saveFavoriteChannels(updated);
@@ -220,6 +228,17 @@ export default function FavoriteChannelsModal({ onClose, onChannelClick }: Favor
                                                     <div className="fav-channel-subs">구독자 {formatNumber(ch.subscriberCount)}</div>
                                                 </div>
                                             </div>
+                                            <select
+                                                className="fav-folder-select"
+                                                value={ch.folderId || 'default'}
+                                                onChange={(e) => handleMoveFolder(ch.channelId, e.target.value)}
+                                                onClick={(e) => e.stopPropagation()}
+                                                title="폴더 이동"
+                                            >
+                                                {folders.map(f => (
+                                                    <option key={f.id} value={f.id}>{f.name}</option>
+                                                ))}
+                                            </select>
                                             <button
                                                 className="fav-remove-btn"
                                                 onClick={() => handleRemove(ch.channelId)}

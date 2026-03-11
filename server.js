@@ -83,7 +83,7 @@ async function getCaptionTracks(videoId) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'User-Agent': 'com.google.ios.youtube/19.45.4 (iPhone16,2; U; CPU iOS 18_1_0 like Mac OS X;)',
+      'User-Agent': 'com.google.ios.youtube/20.03.2 (iPhone16,2; U; CPU iOS 18_3_0 like Mac OS X;)',
     },
     body: JSON.stringify({
       videoId,
@@ -92,11 +92,11 @@ async function getCaptionTracks(videoId) {
           hl: 'ko',
           gl: 'KR',
           clientName: 'IOS',
-          clientVersion: '19.45.4',
+          clientVersion: '20.03.2',
           deviceMake: 'Apple',
           deviceModel: 'iPhone16,2',
           osName: 'iPhone',
-          osVersion: '18.1.0.22B83',
+          osVersion: '18.3.0.22D60',
         }
       },
       contentCheckOk: true,
@@ -120,7 +120,7 @@ async function getCaptionTracks(videoId) {
 async function fetchCaptionText(baseUrl) {
   const res = await fetch(baseUrl, {
     headers: {
-      'User-Agent': 'com.google.ios.youtube/19.45.4 (iPhone16,2; U; CPU iOS 18_1_0 like Mac OS X;)',
+      'User-Agent': 'com.google.ios.youtube/20.03.2 (iPhone16,2; U; CPU iOS 18_3_0 like Mac OS X;)',
     }
   });
 
