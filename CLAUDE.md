@@ -72,7 +72,7 @@ CII 등급, 조회수, 구독자수 필터는 API 호출 후 클라이언트에�
 ## 수정 시 위험 요소 (Sonnet 대비)
 
 ### 절대 변경하면 안 되는 것
-- `server.js`의 innertube User-Agent 문자열과 IOS 클라이언트 context — 값이 바뀌면 자막 추출이 완전히 깨짐
+- `server.js`의 innertube User-Agent 문자열과 IOS 클라이언트 context — 값이 바뀌면 자막 추출이 완전히 깨짐. 현재 버전: `20.03.2` (iOS 18.3). YouTube가 구버전을 차단하면 최신 버전으로 업데이트 필요
 - `server.js`의 자막 XML 파싱 정규식 — YouTube 응답 형식에 맞춰져 있음
 - YouTube API quota 단위 (`logYouTube(100)` for Search, `logYouTube(1)` for Videos/Channels/PlaylistItems) — 실제 Google quota 비용에 맞춘 값
 - 업로드 재생목록 ID 변환 로직 `channelId.replace(/^UC/, 'UU')` — YouTube 내부 규칙
